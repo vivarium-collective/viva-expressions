@@ -1,9 +1,10 @@
 """Build and run process-bigraph documents for viva-expressions processes."""
 import numpy as np
-from process_bigraph import Composite, allocate_core
+from process_bigraph import Composite
 from process_bigraph.composite import interval_time_precision
 from process_bigraph.emitter import emitter_from_wires, gather_emitter_results
 
+from viva_expressions.core import build_core
 from viva_expressions.expressions import CONSTANTS, identifiers
 
 ODE_ADDRESS = "local:!viva_expressions.processes.ode.OdeProcess"
@@ -78,7 +79,7 @@ def ode_document(
 
 def run_document(doc: dict, t_end: float) -> tuple[np.ndarray, dict[str, np.ndarray]]:
     """Run ``doc`` to ``t_end``; return emitted times and per-variable series."""
-    composite = Composite(doc, core=allocate_core())
+    composite = Composite(doc, core=build_core())
     composite.run(t_end)
     rows = gather_emitter_results(composite)[("emitter",)]
     t = np.array([row["global_time"] for row in rows], dtype=float)
