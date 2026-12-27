@@ -1,8 +1,10 @@
 import logging
 
 import numpy as np
-from process_bigraph import Composite, allocate_core
+from process_bigraph import Composite
 from process_bigraph.emitter import emitter_from_wires, gather_emitter_results
+
+from viva_expressions.core import build_core
 
 ADDRESS = "local:!viva_expressions.processes.math_expression.MathExpressionStep"
 
@@ -14,7 +16,7 @@ def run_step(config, state, t_end=1.0):
         "expr": {"_type": "step", "address": ADDRESS, "config": config, **step},
         "emitter": emitter_from_wires({k: [k] for k in [*state, "global_time"]}),
     }}
-    composite = Composite(doc, core=allocate_core())
+    composite = Composite(doc, core=build_core())
     composite.run(t_end)
     return composite, gather_emitter_results(composite)[("emitter",)]
 

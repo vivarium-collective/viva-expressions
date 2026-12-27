@@ -561,7 +561,7 @@ def test_composite_document_round_trips_and_is_not_the_authored_document():
     """Falsifies: a Composite's realized document round-trips (and is labelled as
     realized, because it is not the authored one)."""
     authored = ode_document(rhs={"x": "-k*x"}, params={"k": 1.0}, initial={"x": 1.0}, interval=0.5)
-    composite = Composite(copy.deepcopy(authored), core=allocate_core())
+    composite = Composite(copy.deepcopy(authored), core=build_core())
     composite.run(1.0)
     realized = composite_document(composite)
     assert document_equal(from_graph(to_graph(realized)), realized)
