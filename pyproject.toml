@@ -43,11 +43,16 @@ workspace = [
     "vivarium-workbench[chat]",
     "viva-tellurium",
     "viva-biomodels",
+    "viva-discovery-engine",
     "marimo>=0.25.1",
     "wigglystuff>=0.5.32",
 ]
 # Run the test suite: pytest + property testing + the libroadrunner oracle the
-# SBML round-trip tests check against.
+# SBML round-trip tests check against. Kept LEAN — these unit tests exercise the
+# simulator, not the investigation framework, and `uv run` auto-syncs this
+# dependency group, so adding the framework here would leak it into the
+# lean-import CI job. The full stack installs via the `workspace` extra
+# (`.[workspace]`), which the publish-dashboard workflow and local dev use.
 dev = [
     "pytest>=8",
     "pytest-json-report>=1.5",
@@ -79,3 +84,12 @@ viva-superpowers = { git = "https://github.com/vivarium-collective/viva-superpow
 viva-tellurium = { git = "https://github.com/vivarium-collective/viva-tellurium.git", branch = "main" }
 viva-biomodels = { git = "https://github.com/vivarium-collective/viva-biomodels.git", branch = "main" }
 vivarium-workbench = { git = "https://github.com/vivarium-collective/vivarium-workbench.git", branch = "main" }
+viva-discovery-engine = { git = "https://github.com/vivarium-collective/discovery-engine.git", branch = "main" }
+
+[tool.uv]
+# vivarium-workbench caps viva-discovery-engine by semver policy; resolve DE from
+# git main so this workspace tracks the current engine (matches the other viva
+# workspaces).
+override-dependencies = [
+    "viva-discovery-engine @ git+https://github.com/vivarium-collective/discovery-engine.git@main",
+]

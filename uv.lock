@@ -1,20 +1,23 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.14' and platform_machine == 'aarch64' and sys_platform == 'linux'",
-    "(python_full_version >= '3.14' and platform_machine != 'aarch64' and sys_platform == 'linux') or (python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')",
+    "python_full_version >= '3.14' and ((platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'))",
     "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version < '3.13' and sys_platform == 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version < '3.13' and sys_platform == 'emscripten'",
     "python_full_version == '3.13.*' and platform_machine == 'aarch64' and sys_platform == 'linux'",
+    "python_full_version == '3.13.*' and ((platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'))",
+    "python_full_version < '3.13' and sys_platform == 'win32'",
+    "python_full_version < '3.13' and sys_platform == 'emscripten'",
     "python_full_version < '3.13' and platform_machine == 'aarch64' and sys_platform == 'linux'",
-    "(python_full_version == '3.13.*' and platform_machine != 'aarch64' and sys_platform == 'linux') or (python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')",
-    "(python_full_version < '3.13' and platform_machine != 'aarch64' and sys_platform == 'linux') or (python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')",
+    "python_full_version < '3.13' and ((platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'))",
 ]
+
+[manifest]
+overrides = [{ name = "viva-discovery-engine", git = "https://github.com/vivarium-collective/discovery-engine.git?branch=main" }]
 
 [[package]]
 name = "annotated-doc"
@@ -72,13 +75,13 @@ source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten'",
-    "(python_full_version >= '3.14' and platform_machine != 'aarch64' and sys_platform == 'linux') or (python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')",
+    "python_full_version >= '3.14' and ((platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'))",
     "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version < '3.13' and sys_platform == 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.13.*' and ((platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'))",
+    "python_full_version < '3.13' and sys_platform == 'win32'",
     "python_full_version < '3.13' and sys_platform == 'emscripten'",
-    "(python_full_version == '3.13.*' and platform_machine != 'aarch64' and sys_platform == 'linux') or (python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')",
-    "(python_full_version < '3.13' and platform_machine != 'aarch64' and sys_platform == 'linux') or (python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')",
+    "python_full_version < '3.13' and ((platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'))",
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/90/68/0866a28bca6b6a86662eca5d8c273b365890cb9e37f77e84ba9161d1b22c/antimony-3.2.0-py3-none-macosx_14_0_arm64.whl", hash = "sha256:5b8cce9b7140ec210cf5380f14095b1ce639d0ec591ac676a185006e8002f93e", size = 3575691, upload-time = "2026-09-08T10:55:09.119Z" },
@@ -174,7 +177,7 @@ wheels = [
 
 [[package]]
 name = "bigraph-schema"
-version = "1.8.4"
+version = "1.13.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
@@ -183,9 +186,9 @@ dependencies = [
     { name = "pint" },
     { name = "plum-dispatch" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/91/b7/6c64dc74630817670dd4b9a04dc9450f08f4d0063ffc1d2b6f0d1440329d/bigraph_schema-1.8.4.tar.gz", hash = "sha256:8419b21d2c640113742fe5b2abf37bf3ef2aeaca0d91a9881d402729433d289e", size = 184250, upload-time = "2026-11-20T22:49:17.854Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/51/93/73f81371410a3aa596175ea32ddfbb249f6d3699328415b46a0429f26b43/bigraph_schema-1.13.0.tar.gz", hash = "sha256:d5a1f97c089a85e0201de85a082e6a9e6d239523b2544ab625cb4336a04095b8", size = 228473, upload-time = "2026-12-26T16:44:33.33Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/94/85/b7cdd78a10ac073ddeb1ca5240cd409c4271d93d316b3d444257a5b49bc0/bigraph_schema-1.8.4-py3-none-any.whl", hash = "sha256:23c2a14a2fb6881bcd65f1dc030fcc2d57252d103f1f336e92ec6eaf7846ffca", size = 182170, upload-time = "2026-11-20T22:49:16.493Z" },
+    { url = "https://files.pythonhosted.org/packages/60/30/bb83f6e15aaea005826db895b304e8af5ee81b33bc1d349a621df409727f/bigraph_schema-1.13.0-py3-none-any.whl", hash = "sha256:fe61834299b878f63054cc43c56c5379a650cee472ce9fe5ddd08ac10b483ae6", size = 211934, upload-time = "2026-12-26T16:44:31.665Z" },
 ]
 
 [[package]]
@@ -1194,8 +1197,8 @@ name = "httpcore2"
 version = "2.13.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "h11", marker = "sys_platform != 'emscripten'" },
-    { name = "truststore", marker = "sys_platform != 'emscripten'" },
+    { name = "h11" },
+    { name = "truststore" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/cb/f3/1db7aa2bc2524062192bb0e0323969492d1883152a232fe36eea65f4e35c/httpcore2-2.13.1.tar.gz", hash = "sha256:e0aa977abe17e69a3b820a24542a6fa88702676d83880b8d194dcd18408e5103", size = 68071, upload-time = "2026-09-23T07:47:22.372Z" }
 wheels = [
@@ -1398,25 +1401,25 @@ source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and platform_machine == 'aarch64' and sys_platform == 'linux'",
-    "(python_full_version >= '3.14' and platform_machine != 'aarch64' and sys_platform == 'linux') or (python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')",
+    "python_full_version >= '3.14' and ((platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'))",
     "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version < '3.13' and sys_platform == 'win32'",
     "python_full_version == '3.13.*' and platform_machine == 'aarch64' and sys_platform == 'linux'",
+    "python_full_version == '3.13.*' and ((platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'))",
+    "python_full_version < '3.13' and sys_platform == 'win32'",
     "python_full_version < '3.13' and platform_machine == 'aarch64' and sys_platform == 'linux'",
-    "(python_full_version == '3.13.*' and platform_machine != 'aarch64' and sys_platform == 'linux') or (python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')",
-    "(python_full_version < '3.13' and platform_machine != 'aarch64' and sys_platform == 'linux') or (python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')",
+    "python_full_version < '3.13' and ((platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'))",
 ]
 dependencies = [
     { name = "colorama", marker = "sys_platform == 'win32'" },
-    { name = "decorator", marker = "sys_platform != 'emscripten'" },
-    { name = "ipython-pygments-lexers", marker = "sys_platform != 'emscripten'" },
-    { name = "jedi", marker = "sys_platform != 'emscripten'" },
-    { name = "matplotlib-inline", marker = "sys_platform != 'emscripten'" },
-    { name = "pexpect", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
-    { name = "prompt-toolkit", marker = "sys_platform != 'emscripten'" },
-    { name = "pygments", marker = "sys_platform != 'emscripten'" },
-    { name = "stack-data", marker = "sys_platform != 'emscripten'" },
-    { name = "traitlets", marker = "sys_platform != 'emscripten'" },
+    { name = "decorator" },
+    { name = "ipython-pygments-lexers" },
+    { name = "jedi" },
+    { name = "matplotlib-inline" },
+    { name = "pexpect", marker = "sys_platform != 'win32'" },
+    { name = "prompt-toolkit" },
+    { name = "pygments" },
+    { name = "stack-data" },
+    { name = "traitlets" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/3a/73/7114f80a8f9cabdb13c27732dce24af945b2923dcab80723602f7c8bc2d8/ipython-9.12.0.tar.gz", hash = "sha256:01daa83f504b693ba523b5a407246cabde4eb4513285a3c6acaff11a66735ee4", size = 4428879, upload-time = "2026-03-27T09:42:45.312Z" }
 wheels = [
@@ -1433,13 +1436,13 @@ resolution-markers = [
     "python_full_version < '3.13' and sys_platform == 'emscripten'",
 ]
 dependencies = [
-    { name = "ipython-pygments-lexers", marker = "sys_platform == 'emscripten'" },
-    { name = "jedi", marker = "sys_platform == 'emscripten'" },
-    { name = "matplotlib-inline", marker = "sys_platform == 'emscripten'" },
-    { name = "prompt-toolkit", marker = "sys_platform == 'emscripten'" },
-    { name = "pygments", marker = "sys_platform == 'emscripten'" },
-    { name = "stack-data", marker = "sys_platform == 'emscripten'" },
-    { name = "traitlets", marker = "sys_platform == 'emscripten'" },
+    { name = "ipython-pygments-lexers" },
+    { name = "jedi" },
+    { name = "matplotlib-inline" },
+    { name = "prompt-toolkit" },
+    { name = "pygments" },
+    { name = "stack-data" },
+    { name = "traitlets" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/b9/32/99451b1283ec5d92ad77073f12e1c667dc10775384d8f15c2914207149dd/ipython-9.17.1.tar.gz", hash = "sha256:8919be8c27f20a6f4423145028063f6637b42a03ce57665bb12015ee1f073529", size = 4539289, upload-time = "2026-09-01T08:29:32.6Z" }
 wheels = [
@@ -2754,7 +2757,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "ptyprocess" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [
@@ -2992,20 +2995,16 @@ wheels = [
 
 [[package]]
 name = "process-bigraph"
-version = "1.8.5"
+version = "1.14.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bigraph-schema" },
-    { name = "matplotlib" },
-    { name = "pandas" },
     { name = "pint" },
     { name = "requests" },
-    { name = "scipy" },
-    { name = "sympy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/43/49/91c08f372e1fb03ffddbc50904db28603a95ff7c6536c321ce60a92eda9f/process_bigraph-1.8.5.tar.gz", hash = "sha256:96b19249c9fd7f2bf0239a85f65104ecdf29126810a327f1b82bd87b09f7d1ad", size = 235456, upload-time = "2026-09-30T13:51:08.571Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8f/2a/124e7daa068f1b0f8ca60c2d811b986711707d32590a28cf4a6a02b41881/process_bigraph-1.14.0.tar.gz", hash = "sha256:3aa035888d16b5e87cbce026b8a6dcf023f4a5ae97b9d97117ea1ebec2dc44d1", size = 290792, upload-time = "2026-12-25T20:35:03.314Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f2/9d/65d95bf42ba8e926006e754ec5627ad39ef70e622f05d281a0b8fe2c62ea/process_bigraph-1.8.5-py3-none-any.whl", hash = "sha256:16802ed4b4930adbfb437cd1e7f78a316f5bd4e08fecc792de38032fc1688aa9", size = 255434, upload-time = "2026-09-30T13:51:07.048Z" },
+    { url = "https://files.pythonhosted.org/packages/38/81/a60dc716859a405ba8a1d517c35a8557a2cce7f3f9222a2af3b1322d38e6/process_bigraph-1.14.0-py3-none-any.whl", hash = "sha256:c4838ae8f77b9ea065388a8f45deca0cb4240812c58262a48de888dc0739b128", size = 300223, upload-time = "2026-12-25T20:35:01.274Z" },
 ]
 
 [[package]]
@@ -4009,8 +4008,8 @@ name = "rrplugins"
 version = "2.10.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "matplotlib", marker = "sys_platform == 'win32'" },
-    { name = "numpy", marker = "sys_platform == 'win32'" },
+    { name = "matplotlib" },
+    { name = "numpy" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/aa/04/36319798cabfd0892da6cb96571c104c5f6d8088739e9fa84345c05ad1ec/rrplugins-2.10.0-cp312-cp312-win_amd64.whl", hash = "sha256:76bd30851af400bbc2f607a60a18d2b608eb4322c854e41392925172da397f76", size = 15215941, upload-time = "2026-08-05T06:05:18.828Z" },
@@ -4179,12 +4178,21 @@ name = "secretstorage"
 version = "3.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cryptography", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
-    { name = "jeepney", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "cryptography" },
+    { name = "jeepney" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/1c/03/e834bcd866f2f8a49a85eaff47340affa3bfa391ee9912a952a1faa68c7b/secretstorage-3.5.0.tar.gz", hash = "sha256:f04b8e4689cbce351744d5537bf6b1329c6fc68f91fa666f60a380edddcd11be", size = 19884, upload-time = "2025-11-23T19:02:53.191Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b7/46/f5af3402b579fd5e11573ce652019a67074317e18c1935cc0b4ba9b35552/secretstorage-3.5.0-py3-none-any.whl", hash = "sha256:0ce65888c0725fcb2c5bc0fdb8e5438eece02c523557ea40ce0703c266248137", size = 15554, upload-time = "2025-11-23T19:02:51.545Z" },
+]
+
+[[package]]
+name = "shellingham"
+version = "1.5.4"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/58/15/8b3609fd3830ef7b27b655beb4b4e9c62313a4e8da8c676e142cc210d58e/shellingham-1.5.4.tar.gz", hash = "sha256:8dbca0739d487e5bd35ab3ca4b36e11c4078f3a234bfce294b0a0291363404de", size = 10310, upload-time = "2023-10-24T04:13:40.426Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e0/f9/0595336914c5619e5f28a1fb793285925a8cd4b432c9da0a987836c7f822/shellingham-1.5.4-py2.py3-none-any.whl", hash = "sha256:7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686", size = 9755, upload-time = "2023-10-24T04:13:38.866Z" },
 ]
 
 [[package]]
@@ -4367,26 +4375,26 @@ resolution-markers = [
     "python_full_version < '3.13' and platform_machine == 'aarch64' and sys_platform == 'linux'",
 ]
 dependencies = [
-    { name = "antimony", version = "2.14.0", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
-    { name = "appdirs", marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
-    { name = "ipykernel", marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
-    { name = "ipython", version = "9.12.0", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
-    { name = "jinja2", marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
-    { name = "jupyter-client", marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
-    { name = "jupyter-core", marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
-    { name = "libroadrunner", marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
-    { name = "matplotlib", marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
-    { name = "numpy", marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
-    { name = "pandas", marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
-    { name = "phrasedml", marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
-    { name = "plotly", marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
-    { name = "pytest", marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
-    { name = "python-libcombine", marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
-    { name = "python-libnuml", marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
-    { name = "python-libsbml", marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
-    { name = "python-libsedml", marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
-    { name = "requests", marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
-    { name = "scipy", marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
+    { name = "antimony", version = "2.14.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "appdirs" },
+    { name = "ipykernel" },
+    { name = "ipython", version = "9.12.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "jinja2" },
+    { name = "jupyter-client" },
+    { name = "jupyter-core" },
+    { name = "libroadrunner" },
+    { name = "matplotlib" },
+    { name = "numpy" },
+    { name = "pandas" },
+    { name = "phrasedml" },
+    { name = "plotly" },
+    { name = "pytest" },
+    { name = "python-libcombine" },
+    { name = "python-libnuml" },
+    { name = "python-libsbml" },
+    { name = "python-libsedml" },
+    { name = "requests" },
+    { name = "scipy" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ff/cd/013b3002eb62337e0f95886632812eff4a1b4dca3051b09df25f0543deaf/tellurium-2.2.11-py3-none-any.whl", hash = "sha256:c06b53eff6a976270f3b55aac1fd4584cceb01585630e90f2b82591e19b56dae", size = 128518, upload-time = "2025-06-06T21:59:57.457Z" },
@@ -4399,37 +4407,37 @@ source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten'",
-    "(python_full_version >= '3.14' and platform_machine != 'aarch64' and sys_platform == 'linux') or (python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')",
+    "python_full_version >= '3.14' and ((platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'))",
     "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version < '3.13' and sys_platform == 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.13.*' and ((platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'))",
+    "python_full_version < '3.13' and sys_platform == 'win32'",
     "python_full_version < '3.13' and sys_platform == 'emscripten'",
-    "(python_full_version == '3.13.*' and platform_machine != 'aarch64' and sys_platform == 'linux') or (python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')",
-    "(python_full_version < '3.13' and platform_machine != 'aarch64' and sys_platform == 'linux') or (python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')",
+    "python_full_version < '3.13' and ((platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'))",
 ]
 dependencies = [
-    { name = "antimony", version = "3.2.0", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
-    { name = "appdirs", marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
-    { name = "ipykernel", marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
-    { name = "ipython", version = "9.12.0", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'emscripten' and sys_platform != 'linux')" },
+    { name = "antimony", version = "3.2.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "appdirs" },
+    { name = "ipykernel" },
+    { name = "ipython", version = "9.12.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'emscripten'" },
     { name = "ipython", version = "9.17.1", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'emscripten'" },
-    { name = "jinja2", marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
-    { name = "jupyter-client", marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
-    { name = "jupyter-core", marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
-    { name = "libroadrunner", marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
-    { name = "matplotlib", marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
-    { name = "numpy", marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
-    { name = "pandas", marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
-    { name = "phrasedml", marker = "(platform_machine != 'aarch64' and platform_machine != 'arm64') or (platform_machine != 'arm64' and sys_platform != 'linux')" },
-    { name = "plotly", marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
-    { name = "pytest", marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
-    { name = "python-libcombine", marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
-    { name = "python-libnuml", marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
-    { name = "python-libsbml", marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
-    { name = "python-libsedml", marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
-    { name = "requests", marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
+    { name = "jinja2" },
+    { name = "jupyter-client" },
+    { name = "jupyter-core" },
+    { name = "libroadrunner" },
+    { name = "matplotlib" },
+    { name = "numpy" },
+    { name = "pandas" },
+    { name = "phrasedml", marker = "platform_machine != 'arm64'" },
+    { name = "plotly" },
+    { name = "pytest" },
+    { name = "python-libcombine" },
+    { name = "python-libnuml" },
+    { name = "python-libsbml" },
+    { name = "python-libsedml" },
+    { name = "requests" },
     { name = "rrplugins", marker = "sys_platform == 'win32'" },
-    { name = "scipy", marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
+    { name = "scipy" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/8e/db/07839752e43e3c9aceb40ff5b4b3d94d5a88e14964e3524dfea511c97263/tellurium-2.2.13.1-py3-none-any.whl", hash = "sha256:6c33339b94efb3046f8685474b2cb3106f774136d3f4854da07d9b57596eb298", size = 128415, upload-time = "2026-08-26T20:01:36.262Z" },
@@ -4561,6 +4569,22 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/53/a3/1585216310e344e8102c22482f6060c7a6ea0322b63e026372e6dcefcfd6/truststore-0.10.4.tar.gz", hash = "sha256:9d91bd436463ad5e4ee4aba766628dd6cd7010cf3e2461756b3303710eebc301", size = 26169, upload-time = "2025-08-12T18:49:02.73Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/19/97/56608b2249fe206a67cd573bc93cd9896e1efb9e98bce9c163bcdc704b88/truststore-0.10.4-py3-none-any.whl", hash = "sha256:adaeaecf1cbb5f4de3b1959b42d41f6fab57b2b1666adb59e89cb0b53361d981", size = 18660, upload-time = "2025-08-12T18:49:01.46Z" },
+]
+
+[[package]]
+name = "typer"
+version = "0.30.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "annotated-doc" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "pydantic" },
+    { name = "rich" },
+    { name = "shellingham" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/18/51/023fa24a8cae06262fa95852a55cf91f243b32cc353af74fe23b2cfb770a/typer-0.30.1.tar.gz", hash = "sha256:bd3dc915be19531d07f0414cef6b93353168238b323a310b48175d1c11aaedb0", size = 212779, upload-time = "2026-12-26T13:11:23.797Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8f/1a/2e6a4175e32b1761f722d58d0cabcf3120ba4b6f36d83600d93c67a299d8/typer-0.30.1-py3-none-any.whl", hash = "sha256:598887a1a4367d0d2ff3d94006e35a60acd410a6911c63d1df4250e70391b0bd", size = 124277, upload-time = "2026-12-26T13:11:22.272Z" },
 ]
 
 [[package]]
@@ -4702,6 +4726,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "viva-discovery-engine"
+version = "0.9.11"
+source = { git = "https://github.com/vivarium-collective/discovery-engine.git?branch=main#b65787da37091451927e7c2e914132fbaac3e42d" }
+dependencies = [
+    { name = "bigraph-schema" },
+    { name = "click" },
+    { name = "filelock" },
+    { name = "jinja2" },
+    { name = "jsonschema", extra = ["format-nongpl"] },
+    { name = "numpy" },
+    { name = "polars" },
+    { name = "process-bigraph" },
+    { name = "psutil" },
+    { name = "pyyaml" },
+    { name = "rich" },
+    { name = "ruamel-yaml" },
+    { name = "scipy" },
+    { name = "typer" },
+    { name = "viva-emitters", extra = ["parquet"] },
+    { name = "viva-workspace" },
+]
+
+[[package]]
 name = "viva-emitters"
 version = "0.4.7"
 source = { git = "https://github.com/vivarium-collective/viva-emitters.git?branch=main#0a2e83ab6ffd65edbfc32b2581228326038792da" }
@@ -4766,6 +4813,7 @@ sindy = [
 workspace = [
     { name = "marimo" },
     { name = "viva-biomodels" },
+    { name = "viva-discovery-engine" },
     { name = "viva-superpowers" },
     { name = "viva-tellurium" },
     { name = "vivarium-workbench", extra = ["chat"] },
@@ -4801,6 +4849,7 @@ requires-dist = [
     { name = "scipy", specifier = ">=1.13" },
     { name = "sympy", specifier = ">=1.13" },
     { name = "viva-biomodels", marker = "extra == 'workspace'", git = "https://github.com/vivarium-collective/viva-biomodels.git?branch=main" },
+    { name = "viva-discovery-engine", marker = "extra == 'workspace'", git = "https://github.com/vivarium-collective/discovery-engine.git?branch=main" },
     { name = "viva-superpowers", marker = "extra == 'workspace'", git = "https://github.com/vivarium-collective/viva-superpowers.git?branch=main" },
     { name = "viva-tellurium", marker = "extra == 'workspace'", git = "https://github.com/vivarium-collective/viva-tellurium.git?branch=main" },
     { name = "vivarium-workbench", extras = ["chat"], marker = "extra == 'workspace'", git = "https://github.com/vivarium-collective/vivarium-workbench.git?branch=main" },
