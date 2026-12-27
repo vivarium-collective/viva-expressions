@@ -1,0 +1,20 @@
+schema_version: 2
+name: viva-expressions
+avatar: assets/avatar.svg  # rail icon in the workbench
+created: '2026-10-03'
+plugin_version: 0.23.0
+package_path: viva_expressions
+layout:
+  studies: workspace/studies
+  investigations: workspace/investigations
+  composites: workspace/composites
+  references: workspace/references
+  datasets: workspace/datasets
+  reports: workspace/reports
+observables: []
+visualizations: []
+simulations: []
+datasets: []
+references_bib: workspace/references/papers.bib
+server:
+  enabled: false
