@@ -1,5 +1,6 @@
 schema_version: 2
 name: viva-expressions
+avatar: assets/avatar.svg  # rail icon in the workbench
 created: '2026-10-03'
 plugin_version: 0.23.0
 package_path: viva_expressions
@@ -17,24 +18,3 @@ datasets: []
 references_bib: workspace/references/papers.bib
 server:
   enabled: false
-imports:
-  viva-tellurium:
-    source: https://github.com/vivarium-collective/viva-tellurium.git
-    ref: main
-    mode: reference
-    path: external/viva-tellurium
-    description: Process-bigraph wrapper for Tellurium / libroadrunner SBML & Antimony
-      simulation
-    installed: true
-    install_path: /Users/alexanderpatrie/viva/viva-expressions/external/viva-tellurium
-    package: viva_tellurium
-  viva-biomodels:
-    source: https://github.com/vivarium-collective/viva-biomodels.git
-    ref: main
-    mode: reference
-    path: external/viva-biomodels
-    description: 'Process-bigraph workspace: BIOMODELS regression — installs pbg-biomodels-bundle
-      and drives investigations against the BioModels corpus'
-    installed: true
-    install_path: /Users/alexanderpatrie/viva/viva-expressions/external/viva-biomodels
-    package: viva_biomodels

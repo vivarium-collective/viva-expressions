@@ -1,0 +1,69 @@
+name: test
+
+# CI for the viva-expressions SIMULATOR package (RFC-0008 workspace/simulator
+# decoupling). Two jobs:
+#   - lean-import: install ONLY the lean compute core (no extras) and assert the
+#     package imports standalone and pulls in ZERO investigation framework
+#     (vivarium-workbench / viva-superpowers / discovery-engine).
+#   - test: install the dev extra (pytest + hypothesis + libroadrunner oracle)
+#     and run the unit-test suite.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean-import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install uv
+        run: pip install uv
+      - name: Install lean core only (no extras)
+        run: |
+          uv venv .venv --python "${Python_ROOT_DIR:-$(which python)}"
+          uv pip install --python .venv .
+      - name: Import works with zero framework
+        run: |
+          uv run --python .venv python - <<'PY'
+          import importlib.util as u
+          import viva_expressions
+          from viva_expressions.core import build_core
+          core = build_core()  # exercises the local registrar fallback
+          # The investigation framework must NOT be importable in the lean core.
+          leaked = [m for m in ("vivarium_workbench", "viva_superpowers", "discovery_engine")
+                    if u.find_spec(m) is not None]
+          assert not leaked, f"lean core leaked framework deps: {leaked}"
+          print("OK: viva_expressions imports standalone; build_core() registered processes; no framework present")
+          PY
+
+  test:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: "1"
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+      # actions/setup-python ships a shared libpython, which libroadrunner
+      # dlopens — uv's standalone python would make the roadrunner oracle fail.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install uv
+        run: pip install uv
+      - name: Install package + test deps
+        run: |
+          uv venv .venv --python "${Python_ROOT_DIR:-$(which python)}"
+          uv pip install --python .venv ".[dev]"
+      - name: Run unit tests
+        run: uv run --python .venv pytest -q
