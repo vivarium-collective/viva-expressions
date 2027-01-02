@@ -44,6 +44,7 @@ from viva_expressions.graph.document import (
     document_equal,
     dumps_graph,
     from_graph,
+    link_class,
     loads_graph,
     strip_views,
     to_graph,
@@ -424,11 +425,36 @@ def _rows(spec):
     return gather_emitter_results(composite)
 
 
+def _unrealizable_links(spec, core):
+    """Process/step links in ``spec`` whose class the lean core cannot resolve
+    (a benchmark composite wrapping a framework process such as
+    ``local:TelluriumProcess`` from the optional ``[workspace]`` extra).
+    Such a composite cannot be re-executed in the lean test environment; its
+    lossless round-trip is covered by the identity/JSON tests above."""
+    absent = []
+
+    def walk(v):
+        if isinstance(v, dict):
+            if v.get("_type") in ("process", "step") and link_class(v, core)[0] is None:
+                absent.append(v.get("address"))
+            for x in v.values():
+                walk(x)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x)
+
+    walk(spec.get("state", {}))
+    return absent
+
+
 @pytest.mark.parametrize("path", WORKSPACE, ids=lambda p: p.name)
 def test_round_tripped_workspace_composite_reruns_bit_identically(path, tmp_path, monkeypatch):
     """Falsifies: a document rebuilt from its JSON graph runs differently from the original."""
     monkeypatch.chdir(tmp_path)    # JSONEmitter writes into the working directory
     spec = workspace_spec(path)
+    absent = _unrealizable_links(spec, build_core())
+    if absent:
+        pytest.skip(f"composite needs processes absent from the lean core: {absent}")
     back = from_graph(json_round_trip(to_graph(spec)))
     ours, theirs = _rows(spec), _rows(back)
     assert len(ours[("emitter",)]) > 1                     # it ran past t = 0
