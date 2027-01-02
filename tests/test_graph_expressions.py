@@ -33,9 +33,13 @@ def depends(G, link=None):
 
 
 def ode_links(doc):
+    """The OdeProcess links, the ones compile_rhs and the Jacobian apply to.
+    Other processes (e.g. a TelluriumProcess benchmark composite, which has no
+    ``rhs``) carry no compiled Jacobian and are not part of this oracle."""
     state = doc["state"]
     return {f"/state/{k}": v for k, v in state.items()
-            if isinstance(v, dict) and v.get("_type") == "process"}
+            if isinstance(v, dict) and v.get("_type") == "process"
+            and v.get("address") == "local:OdeProcess"}
 
 
 def test_oscillator_edges_are_exactly_its_equations():
